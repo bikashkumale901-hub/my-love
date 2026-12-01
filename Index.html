@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For My Love 💗</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ text-align:center;
+ background:linear-gradient(135deg,#21001e,#720044,#ff80ab);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+.container{max-width:650px;margin:auto;padding:20px;position:relative;z-index:1}
+.card{
+ background:rgba(255,255,255,.12);
+ backdrop-filter:blur(10px);
+ border:1px solid rgba(255,255,255,.3);
+ padding:22px;border-radius:25px;margin:20px 0;
+ box-shadow:0 0 25px rgba(255,0,150,.15)
+}
+h1{color:#ffd1e8;text-shadow:0 0 15px #ff4da6}
+button{
+ border:none;border-radius:30px;padding:13px 20px;
+ margin:8px;background:#ff4da6;color:white;
+ font-weight:bold;font-size:16px;cursor:pointer;
+ transition:.3s
+}
+button:hover{transform:scale(1.05)}
+input{padding:12px;border-radius:15px;border:none;margin:10px;max-width:90%}
+.kitty{font-size:95px;cursor:pointer;animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+.heart{
+ position:fixed;bottom:-30px;pointer-events:none;
+ animation:float 7s linear forwards;z-index:0
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.hidden{display:none!important}
+p{line-height:1.8}
+#typed{white-space:pre-wrap;line-height:1.9}
+
+#gameArea{
+ position:relative;height:350px;border:2px dashed pink;
+ border-radius:20px;overflow:hidden;
+ background:rgba(255,255,255,.05)
+}
+.heartButton{
+ position:absolute;background:transparent;
+ border:none;font-size:35px;padding:0;
+ box-shadow:none;cursor:pointer
+}
+.quiz-option{display:block;width:100%;margin:10px auto}
+.small{font-size:13px;color:#ffe1f1}
+#gift{font-size:80px;cursor:pointer}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- PASSWORD -->
+<div id="lock" class="card">
+<div class="kitty">🐱🎀</div>
+<h1>A Surprise For My Princess ❤️</h1>
+<p>A tiny kitty has a secret message for you 🐾</p>
+<p>Enter our secret password 💌</p>
+<input id="password" type="password" placeholder="Our secret word">
+<br>
+<button onclick="unlock()">Unlock 💗</button>
+<p id="error"></p>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="hidden">
+
+<div class="card">
+<div class="kitty" onclick="petCat()">🐱</div>
+<h1>Welcome, My Cutie ❤️</h1>
+<p id="catMessage">Tap the kitty! 🐾</p>
+<button onclick="petCat()">Pet Kitty 🐱</button>
+</div>
+
+<!-- HEART GAME -->
+<div class="card">
+<h2>🐾 Catch 10 Hearts!</h2>
+<p>Catch 10 hearts to unlock a surprise 💗</p>
+<p>Score: <span id="score">0</span> / 10</p>
+<button onclick="startGame()">Start Game 🎮</button>
+
+<div id="gameArea">
+<p id="gameText">Press Start Game 💗</p>
+</div>
+
+<div id="gameReward" class="hidden">
+<h2>You did it! 🎉</h2>
+<p>You collected all the love! 💗</p>
+<button onclick="openLetter()">Read my heart 💌</button>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div class="card">
+<h2>💕 How Well Do You Know Me?</h2>
+
+<p><b>1. What do I love doing the most?</b></p>
+<button class="quiz-option" onclick="answer(1,0)">Traveling ✈️</button>
+<button class="quiz-option" onclick="answer(1,1)">Reading 📚</button>
+<button class="quiz-option" onclick="answer(1,2)">Spending time with you ❤️</button>
+<p id="q1"></p>
+
+<hr>
+
+<p><b>2. What is my hobby?</b></p>
+<button class="quiz-option" onclick="answer(2,0)">Gaming 🎮</button>
+<button class="quiz-option" onclick="answer(2,1)">Eating 🍕</button>
+<button class="quiz-option" onclick="answer(2,2)">Arguing 😹</button>
+<p id="q2"></p>
+
+<hr>
+
+<p><b>3. What do I love the most about you?</b></p>
+<button class="quiz-option" onclick="answer(3,0)">Your eyes 👀</button>
+<button class="quiz-option" onclick="answer(3,1)">Your lips 💋</button>
+<button class="quiz-option" onclick="answer(3,2)">Your neck ❤️</button>
+<p id="q3"></p>
+
+<hr>
+
+<p><b>4. How do I try to make you feel better when you're upset?</b></p>
+<button class="quiz-option" onclick="answer(4,0)">Coming to your house 🏡</button>
+<button class="quiz-option" onclick="answer(4,1)">Holding you in my arms 🫂</button>
+<button class="quiz-option" onclick="answer(4,2)">Saying "Babe, don't be angry, please don't be angry" 🥹</button>
+<p id="q4"></p>
+
+<p id="quizFinal"></p>
+</div>
+
+<!-- LETTER -->
+<div class="card">
+<h2>💌 My Heart's Message</h2>
+<button onclick="openLetter()">Open My Letter ❤️</button>
+
+<div id="letter" class="hidden">
+<h2>My Dearest Love 🥹</h2>
+<div id="typed"></div>
+<div class="kitty">🐱💗🐱</div>
+
+<h2>Can you forgive me? ❤️</h2>
+<button onclick="forgive()">I forgive you ❤️</button>
+<button onclick="notReady()">I need time 🌷</button>
+<p id="response"></p>
+</div>
+</div>
+
+<!-- GIFT -->
+<div class="card">
+<h2>🎁 A Tiny Surprise</h2>
+<p>Click the gift box to open it 💗</p>
+<div id="gift" onclick="openGift()">🎁</div>
+<p id="giftMessage"></p>
+</div>
+
+<!-- ALWAYS YOURS -->
+<div class="card">
+<h2>Always Yours ❤️</h2>
+
+<p>
+Babe, I love you so much.
+You are my little princess. ❤️
+</p>
+
+<p>
+I have hurt you many times with my words and my actions,
+but my love for you is pure.
+</p>
+
+<p>
+Can you forgive me, my Mommy? 💋❤️
+</p>
+
+<div class="kitty">🐱🌷💗</div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+// PASSWORD
+const SECRET="love123";
+
+// HEART MESSAGE
+const LETTER=`I love you so much, babe. ❤️
+
+You are the biggest and most precious gift of my life.
+I want to spend my entire life with you,
+my little love. 💗
+
+I know I hurt you, and I am truly sorry.
+
+I never wanted to make you sad or disappoint you.
+You mean so much to me, and I never want to take
+your feelings for granted.
+
+I know saying sorry is not enough.
+I want to learn from my mistakes, listen to you,
+and become better through my actions.
+
+You deserve love, respect, honesty and happiness.
+
+I hope one day we can smile together again,
+make more beautiful memories and laugh like we always do.
+
+I love you so much, babe. ❤️`;
+
+// UNLOCK
+function unlock(){
+ if(document.getElementById("password").value===SECRET){
+  document.getElementById("lock").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
+ }else{
+  document.getElementById("error").innerText="Oops! Try again 🐱";
+ }
+}
+
+// KITTY
+let pets=0;
+function petCat(){
+ pets++;
+ const msgs=[
+ "Meowww! 🐱",
+ "Kitty loves you! 💗",
+ "Purrrrr... 🥹",
+ "Kitty sends hugs! 🐾",
+ "You're adorable! 🌷",
+ "One more kitty hug! 💕"
+ ];
+ document.getElementById("catMessage").innerText=
+ msgs[(pets-1)%msgs.length];
+}
+
+// HEART GAME
+let score=0;
+let gameRunning=false;
+let gameTimer=null;
+
+function startGame(){
+ score=0;
+ gameRunning=true;
+ document.getElementById("score").innerText=score;
+ document.getElementById("gameReward").classList.add("hidden");
+
+ const area=document.getElementById("gameArea");
+ area.querySelectorAll(".heartButton").forEach(h=>h.remove());
+
+ document.getElementById("gameText").innerText="Catch the hearts! 💗";
+
+ if(gameTimer)clearInterval(gameTimer);
+ gameTimer=setInterval(spawnHeart,700);
+
+ setTimeout(()=>{
+  if(gameRunning){
+   gameRunning=false;
+   clearInterval(gameTimer);
+   document.getElementById("gameText").innerText="Time's up! Try again 💗";
+  }
+ },30000);
+}
+
+function spawnHeart(){
+ if(!gameRunning)return;
+
+ const area=document.getElementById("gameArea");
+ const heart=document.createElement("button");
+ heart.className="heartButton";
+ heart.innerText=["💗","💕","❤️","💖"][Math.floor(Math.random()*4)];
+
+ const maxX=Math.max(0,area.clientWidth-45);
+ const maxY=Math.max(0,area.clientHeight-50);
+
+ heart.style.left=Math.random()*maxX+"px";
+ heart.style.top=Math.random()*maxY+"px";
+
+ heart.onclick=function(){
+  if(!gameRunning)return;
+  score++;
+  document.getElementById("score").innerText=score;
+  heart.remove();
+
+  if(score>=10){
+   gameRunning=false;
+   clearInterval(gameTimer);
+   area.querySelectorAll(".heartButton").forEach(h=>h.remove());
+   document.getElementById("gameText").innerText="10 hearts collected! 💗";
+   document.getElementById("gameReward").classList.remove("hidden");
+  }
+ };
+
+ area.appendChild(heart);
+ setTimeout(()=>heart.remove(),1800);
+}
+
+// QUIZ
+let answered={};
+
+function answer(question,choice){
+ const messages={
+  1:["Yes! But I love spending time with you the most ❤️",
+     "Reading is nice, but you are my favourite ❤️",
+     "Correct! You are my favourite adventure ❤️"],
+  2:["Correct! Gaming is my hobby 🎮",
+     "Eating is fun, but gaming is my hobby 😹",
+     "Arguing isn't my hobby, babe 😹"],
+  3:["Correct! Your eyes are my favourite 👀❤️",
+     "Your lips are lovely, but my favourite is your eyes ❤️",
+     "Your neck is lovely too, but I love your eyes most ❤️"],
+  4:["I would come to you, but my favourite way is telling you not to be angry 🥹",
+     "A hug is lovely, but I would also say please don't be angry ❤️",
+     "Correct! Babe, don't be angry, please don't be angry 🥹❤️"]
+ };
+
+ document.getElementById("q"+question).innerText=
+ messages[question][choice];
+
+ answered[question]=true;
+
+ if(Object.keys(answered).length===4){
+  document.getElementById("quizFinal").innerText=
+  "You finished my little quiz! I love you so much! 💗";
+ }
+}
+
+// LETTER
+let letterStarted=false;
+
+function openLetter(){
+ const letter=document.getElementById("letter");
+ letter.classList.remove("hidden");
+ letter.scrollIntoView({behavior:"smooth"});
+
+ if(letterStarted)return;
+ letterStarted=true;
+
+ let i=0;
+ const typed=document.getElementById("typed");
+
+ function typing(){
+  if(i<LETTER.length){
+   typed.textContent+=LETTER.charAt(i);
+   i++;
+   setTimeout(typing,35);
+  }
+ }
+ typing();
+}
+
+function forgive(){
+ document.getElementById("response").innerText=
+ "Thank you for hearing my heart. ❤️ I'll keep trying to do better.";
+}
+
+function notReady(){
+ document.getElementById("response").innerText=
+ "That's okay, babe. Take your time. Your feelings matter to me. 🌷";
+}
+
+// GIFT
+function openGift(){
+ document.getElementById("gift").innerText="💝";
+ document.getElementById("giftMessage").innerHTML=
+ "<h2>BetU ❤️</h2>"+
+ "<p>I love you so much 🥹</p>"+
+ "<h2>Can you be my wife? 💍❤️</h2>"+
+ "<p>My little princess, I want to spend my life with you. 💗</p>";
+}
+
+// FLOATING HEARTS
+function createHeart(){
+ const heart=document.createElement("div");
+ heart.className="heart";
+ heart.innerHTML=["💗","💕","❤️","🐾","🌸","🎀"][Math.floor(Math.random()*6)];
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=(20+Math.random()*20)+"px";
+ heart.style.animationDuration=(5+Math.random()*4)+"s";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),9000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+</body>
+  </html>
+  
